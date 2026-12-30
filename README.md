@@ -9,7 +9,7 @@ end-card text stay in English. Audio is the mastered song: AAC 48 kHz stereo.
 - Direct MP4: https://github.com/quant202602/fresh-music-video-zh/releases/download/v1.0.0/fresh_full_music_video_1080p_zh.mp4
 - Release page: https://github.com/quant202602/fresh-music-video-zh/releases/tag/v1.0.0
 
-The MP4 is 132,259,625 bytes (132.3 MB), which is above GitHub's 100 MB limit
+The MP4 is 132,259,625 bytes (132.3 MB), which is above GitHub's 100 MiB limit
 for files stored in Git history. It is attached to the `v1.0.0` release instead.
 
 ## File facts
