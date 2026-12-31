@@ -16,7 +16,7 @@ The video lives as a GitHub **Release asset** (2 GiB per-file limit) instead of 
 
 ## Shot list
 
-27 LTX-Video clips and one still end card: 28 segments, 3418 frames at 24 fps (142.42 s). Durations are frames ÷ 24, rounded to 0.01 s. Section cuts sit on the sung section starts (`12.92`, `29.92`, `41.36`, `48.98`, `66.68`, `78.74`, `96.68`, `107.28` s); the other cuts split the intro, sung sections and instrumental blocks into holds of 3.3–6.1 s.
+27 LTX-Video clips and one still end card: 28 segments, 3418 frames at 24 fps (142.42 s). Durations are approximate (frames ÷ 24, rounded to 0.01 s; the frame-exact total is 3418 frames = 142.42 s). Section cuts sit on the sung section starts (`12.92`, `29.92`, `41.36`, `48.98`, `66.68`, `78.74`, `96.68`, `107.28` s); the other cuts split the intro, sung sections and instrumental blocks into holds of 3.3–6.1 s.
 
 | # | Shot | Scene | Engine | Duration |
 | --- | --- | --- | --- | --- |
