@@ -4,8 +4,28 @@
 simplified Chinese lyric subtitles. The opening title (`SOFT LIGHT` / fresh) and
 end-card text stay in English. Audio is the mastered song: AAC 48 kHz stereo.
 
+**▶ Watch online: https://quant202602.github.io/fresh-music-video-zh/**
+
+The player is a static HTML/CSS page served by GitHub Pages. It streams the MP4
+from the release asset; the MP4 has its `moov` atom at the front (`+faststart`),
+so playback starts quickly and seeking works.
+
+## Player files
+
+| Piece | Role |
+|---|---|
+| `index.html` | Player page (pure HTML/CSS, no frameworks) served by GitHub Pages |
+| `poster.jpg` | Poster frame (86.5 s, with the Chinese lyric subtitles) |
+| `.nojekyll` | Tells GitHub Pages to serve the files as-is |
+| Release asset `fresh_full_music_video_1080p_zh.mp4` | 1920×1080 H.264/AAC master (142.42 s, 132.3 MB), streamed from GitHub's release asset URL |
+
+The video lives as a GitHub **Release asset** (2 GiB per-file limit) instead of
+inside the repository (100 MiB per-file limit), so the repo stays small while
+GitHub's CDN serves the stream.
+
 ## Download
 
+- Online player: https://quant202602.github.io/fresh-music-video-zh/
 - Direct MP4: https://github.com/quant202602/fresh-music-video-zh/releases/download/v1.0.0/fresh_full_music_video_1080p_zh.mp4
 - Release page: https://github.com/quant202602/fresh-music-video-zh/releases/tag/v1.0.0
 
