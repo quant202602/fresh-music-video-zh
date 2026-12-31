@@ -17,7 +17,7 @@ so playback starts quickly and seeking works.
 | `index.html` | Player page (pure HTML/CSS, no frameworks) served by GitHub Pages |
 | `poster.jpg` | Poster frame (86.5 s, with the Chinese lyric subtitles) |
 | `.nojekyll` | Tells GitHub Pages to serve the files as-is |
-| Release asset `fresh_full_music_video_1080p_zh.mp4` | 1920×1080 H.264/AAC master (142.42 s, 132.3 MB), streamed from GitHub's release asset URL |
+| Release asset [`fresh_full_music_video_1080p_zh.mp4`](https://github.com/quant202602/fresh-music-video-zh/releases/latest/download/fresh_full_music_video_1080p_zh.mp4) | 1920×1080 H.264/AAC master (142.42 s, 132.3 MB), streamed from GitHub's release asset URL |
 
 The video lives as a GitHub **Release asset** (2 GiB per-file limit) instead of
 inside the repository (100 MiB per-file limit), so the repo stays small while
@@ -25,7 +25,6 @@ GitHub's CDN serves the stream.
 
 ## Download
 
-- Online player: https://quant202602.github.io/fresh-music-video-zh/
 - Direct MP4: https://github.com/quant202602/fresh-music-video-zh/releases/download/v1.0.0/fresh_full_music_video_1080p_zh.mp4
 - Release page: https://github.com/quant202602/fresh-music-video-zh/releases/tag/v1.0.0
 
