@@ -1,6 +1,6 @@
 # 柔光 · SOFT LIGHT (fresh) · 水彩动画音乐视频
 
-A dependency-free web player for a 142-second hand-painted watercolour music video: one woman moves through a luminous day of small skincare rituals by the sea, from dawn glass and water through golden afternoon and sunset to a moonlit close. The 17 burned lyric subtitles are simplified Chinese; the opening title and end-card text stay in English.
+A dependency-free web player for a 142-second hand-painted watercolour music video: one woman moves through a luminous day of small skincare rituals by the sea, from dawn glass and water through golden afternoon and sunset to a moonlit close. The 17 burned lyric subtitles in the player cut are simplified Chinese; the opening title and end-card text stay in English. The release also holds the original English-subtitle cut.
 
 **▶ Watch online: https://quant202602.github.io/fresh-music-video-zh/**
 
@@ -10,9 +10,10 @@ A dependency-free web player for a 142-second hand-painted watercolour music vid
 | --- | --- |
 | `index.html` | Player page (pure HTML/CSS, no frameworks) served by GitHub Pages |
 | `poster.jpg` | Poster frame extracted from the master (86.5 s, with Chinese lyric subtitles) |
-| [Release asset `fresh_full_music_video_1080p_zh.mp4`](https://github.com/quant202602/fresh-music-video-zh/releases/latest/download/fresh_full_music_video_1080p_zh.mp4) | 1920×1080 H.264/AAC master (142.42 s, 132.3 MB), streamed with HTTP Range requests from GitHub's release CDN |
+| [Release asset `fresh_full_music_video_1080p_zh.mp4`](https://github.com/quant202602/fresh-music-video-zh/releases/latest/download/fresh_full_music_video_1080p_zh.mp4) | Chinese-subtitle cut: 1920×1080 H.264/AAC master (142.42 s, 132.3 MB), streamed with HTTP Range requests from GitHub's release CDN |
+| [Release asset `fresh_full_music_video_1080p.mp4`](https://github.com/quant202602/fresh-music-video-zh/releases/download/v1.0.0/fresh_full_music_video_1080p.mp4) | Original English-subtitle cut: 1920×1080 H.264/AAC master (142.42 s, 133.2 MB), with 17 burned English lyric cues and the same picture, grade and audio as the Chinese cut |
 
-The video lives as a GitHub **Release asset** (2 GiB per-file limit) instead of inside the repository (100 MiB per-file limit), so the repo stays tiny while GitHub's CDN serves the stream. The page uses `preload="metadata"` and the file is encoded with `+faststart`, so playback starts quickly and seeking works. The `v1.0.0` release also has a [release page](https://github.com/quant202602/fresh-music-video-zh/releases/tag/v1.0.0).
+Both cuts live as GitHub **Release assets** (2 GiB per-file limit) instead of inside the repository (100 MiB per-file limit), so the repo stays tiny while GitHub's CDN serves the stream. The page uses `preload="metadata"` on the Chinese cut, and both files are encoded with `+faststart`, so playback starts quickly and seeking works. The `v1.0.0` release also has a [release page](https://github.com/quant202602/fresh-music-video-zh/releases/tag/v1.0.0).
 
 ## Shot list
 
@@ -54,23 +55,24 @@ The video lives as a GitHub **Release asset** (2 GiB per-file limit) instead of 
 - **Stills:** 27 keyframes generated with local FLUX.2-klein-4B (Q8 GGUF) in ComfyUI 0.42, mostly at 1024×576, 4 steps, euler, cfg 1.0 (`s01` and `s04` at 1280×720). Five face-forward shots (`s04`, `s09`, `s16`, `s26`, `s28`) use reference-latent edits of `stills/char_ref.png` to keep the same woman, cream silk slip dress, dark chestnut hair and gold necklace. Palette: warm cream, honey gold, sage green, pale sea blue; watercolour and gouache with ink linework.
 - **Animation:** LTX-Video 2B 0.9.8 distilled through ComfyUI at 1024×576 / 65 frames / 24 fps / 8 steps / cfg 1.0 on a GTX 1080 (8 GB). Each 65-frame clip is slowed to its shot length (0.442–0.833×); `s04` was re-rolled to keep the serene closed-eye expression, and the first take is kept in `clips/rejected/`.
 - **Assembly:** `scripts/timeline.py` and `scripts/build_video.py` — 27 clips plus a still end card, frame-exact cuts, Lanczos upscale to 1920×1080 with mild unsharp and a highlight shoulder, opening title ("SOFT LIGHT" / fresh), end-card text ("Stay with me tonight" / fresh), 17 burned lyric cues through libass, 0.9 s fade-out, `+faststart`.
-- **Subtitles:** `assets/lyrics_zh.ass` in Noto Serif CJK SC 46 px, bottom-centre, same timings as the English cues (`\fad(350,350)`). The Chinese cut reuses the conformed segments, overlays, grade and master audio; build with `python3 tools/minimax_music/video/scripts/build_video.py --skip-segments --lang zh`.
+- **Subtitles:** `assets/lyrics_zh.ass` in Noto Serif CJK SC 46 px, bottom-centre, same timings as the English cues in `assets/lyrics.ass` (`\fad(350,350)`). The Chinese cut reuses the conformed segments, overlays, grade and master audio; build with `python3 tools/minimax_music/video/scripts/build_video.py --skip-segments --lang zh`. Only the 17 burned lyric cues differ between the two files.
 - **Music:** MiniMax Music 3 song `fresh_full_master.wav`, mastered to -14.0 LUFS integrated and -1.0 dBFS true peak; muxed as AAC 48 kHz stereo at 259,556 bps. The Chinese cut's AAC stream has the same decoded PCM MD5 as the English cut (`86738b3dc74ac94d093b2cf7710e8594`).
-- **Encode:** H.264 High@4.1, yuv420p, 1920×1080, 24 fps, 3418 frames, 142.416667 s, 7.43 Mb/s; AAC LC 48 kHz stereo; `moov` before `mdat` (`+faststart`); 132,259,625 bytes.
+- **Encode:** H.264 High@4.1, yuv420p, 1920×1080, 24 fps, 3418 frames, 142.416667 s; AAC LC 48 kHz stereo; `moov` before `mdat` (`+faststart`). Chinese cut: 7.43 Mb/s, 132,259,625 bytes. English cut: 7.48 Mb/s, 133,190,250 bytes.
 
 ## Checks
 
-`verify_video.py` passed 11 of 11 checks: streams, frame count, faststart, loudness, A/V duration match, motion, end text, and contact sheet. Measured: -14.0 LUFS integrated, LRA 6.9 LU, true peak -1.0 dBFS; A/V duration difference 0.0007 s; lowest per-shot motion 0.42 (`s20`), no frozen shot. All 17 Chinese cue midpoint frames were extracted and inspected; each shows the intended two lines of Chinese. In the live player, the page, poster and release stream loaded; seeking and playback worked.
+`verify_video.py` passed 11 of 11 checks: streams, frame count, faststart, loudness, A/V duration match, motion, end text, and contact sheet. Measured: -14.0 LUFS integrated, LRA 6.9 LU, true peak -1.0 dBFS; A/V duration difference 0.0007 s; lowest per-shot motion 0.42 (`s20`), no frozen shot. All 17 Chinese cue midpoint frames were extracted and inspected; each shows the intended two lines of Chinese. The English cut passed the same 11 checks, and its contact sheet and sampled frames show the English lyric cues. In the live player, the page, poster and release stream loaded; seeking and playback worked.
 
 SHA-256:
 
 ```text
-117947c055be3316655125c5123f5ba7cdd3afe582491bb8818e3775ad270fcf
+117947c055be3316655125c5123f5ba7cdd3afe582491bb8818e3775ad270fcf  fresh_full_music_video_1080p_zh.mp4
+76a35291f669eea55933fef673a403b126e8453c909496f004f11566bd5ef877  fresh_full_music_video_1080p.mp4
 ```
 
 ## Notes
 
 - All imagery, music and Chinese lyrics are AI-generated; the woman is fictional.
 - The opening title and end-card text stay in English; the 17 sung lyric cues are simplified Chinese.
-- This repository holds the Chinese-subtitle cut. The original English-subtitle video is unchanged and kept in the local project, not in this repo.
+- The online player streams the Chinese-subtitle cut. The release also holds the original English-subtitle cut; both use the same picture, grade and master audio and differ only in the 17 burned lyric cues.
 - Nobody watched the master in full playback or listened to the audio in real time. Checks are measurements, sampled frames, and a short browser playback test.
